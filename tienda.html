@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Barça FUT — Comprar/Vender Merch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">Tienda Barça FUT</div>
+        <div class="small">Compra, vende e intercambia camisetas y merchandising</div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="openSell">Vender</button>
+      <button class="btn" id="openLogin">Mi cuenta</button>
+      <button class="btn primary" id="viewCart">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <div class="hero">
+        <div class="hero-left">
+          <div style="font-weight:800">Barça Fan Store</div>
+          <div class="small">Camisetas, sudaderas, accesorios y ofertas especiales</div>
+          <div class="hero-cta">
+            <button class="btn primary" id="exploreAll">Explorar</button>
+            <button class="btn" id="latest">Nuevos</button>
+          </div>
+        </div>
+        <div style="width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#041025">BARÇA</div>
+      </div>
+
+      <div class="search">
+        <input type="text" id="q" placeholder="Buscar producto, jugador, año...">
+        <button class="btn" id="doSearch">Ir</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label>Tipo</label>
+          <select id="typeFilter">
+            <option value="">Todos</option>
+            <option value="camiseta">Camiseta</option>
+            <option value="sudadera">Sudadera</option>
+            <option value="accesorio">Accesorio</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Precio (máx)</label>
+          <input type="number" id="priceMax" placeholder="Ej. 2000" />
+        </div>
+        <div class="filter-group">
+          <label>Talla</label>
+          <select id="sizeFilter">
+            <option value="">Todas</option>
+            <option>XS</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" id="clearFilters">Limpiar</button>
+          <button class="btn primary" id="applyFilters">Aplicar</button>
+        </div>
+      </div>
+    </aside>
+
+    <section>
+      <div id="mainContent">
+        <div class="small" style="margin-bottom:10px">Resultados: <span id="resultCount">0</span></div>
+        <div class="catalog" id="catalog"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-drawer" id="cartDrawer" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800">Carrito</div>
+      <div class="small" id="cartTotalStr">$0.00</div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn" id="clearCart">Vaciar</button>
+      <button class="btn primary" id="checkout">Pagar</button>
+    </div>
+  </div>
+
+  <footer>
+    Creado por Tienda Barça FUT • Demo local — Guarda este archivo como <strong>index.html</strong> y ábrelo en tu navegador.
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="panel" id="modalPanel"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
